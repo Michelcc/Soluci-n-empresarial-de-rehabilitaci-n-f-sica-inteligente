@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ app_name }} | Documentación API</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/site.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="docs-header">
+            <div>
+                <span class="eyebrow">Documentación ejecutiva</span>
+                <h1>API de Rehabilitación Física Inteligente</h1>
+                <p>Resumen técnico y operativo para exposición, revisión funcional y pruebas rápidas.</p>
+            </div>
+            <a class="button button-secondary" href="/">Volver al inicio</a>
+        </header>
+
+        <main class="docs-layout">
+            <section class="section-card console-card">
+                <div class="console-head">
+                    <h2>Consola de demostración</h2>
+                    <button class="button button-primary" id="run-health" type="button">Probar Health Check</button>
+                </div>
+                <p>Ejecuta una consulta en vivo al backend para validar disponibilidad del servicio.</p>
+                <pre id="console-output">Haz clic en "Probar Health Check" para ejecutar la prueba.</pre>
+            </section>
+
+            <section class="section-card">
+                <h2>Catálogo de endpoints</h2>
+                <div class="docs-endpoints">
+                    {% for endpoint in endpoints %}
+                    <article class="docs-endpoint">
+                        <div class="docs-endpoint-head">
+                            <span class="badge badge-{{ endpoint.method|lower }}">{{ endpoint.method }}</span>
+                            <strong>{{ endpoint.title }}</strong>
+                        </div>
+                        <p>{{ endpoint.description }}</p>
+                        <p><strong>Ruta:</strong> <code>{{ endpoint.path }}</code></p>
+                        <p><strong>Autenticación:</strong> {{ endpoint.auth }}</p>
+                        {% if endpoint.sample %}
+                        <details>
+                            <summary>Ver ejemplo de payload</summary>
+                            <pre>{{ endpoint.sample | tojson(indent=2) }}</pre>
+                        </details>
+                        {% endif %}
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='scripts/docs.js') }}"></script>
+</body>
+</html>

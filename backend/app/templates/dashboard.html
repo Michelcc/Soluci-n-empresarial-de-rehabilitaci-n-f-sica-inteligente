@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ app_name }} | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/site.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="docs-header">
+            <div>
+                <span class="eyebrow">Panel ejecutivo</span>
+                <h1>Dashboard Operativo</h1>
+                <p>Vista gerencial con indicadores del sistema de rehabilitacion fisica.</p>
+            </div>
+            <div class="hero-actions">
+                <a class="button button-secondary" href="/">Inicio</a>
+                <a class="button button-primary" href="/swagger">Swagger</a>
+            </div>
+        </header>
+
+        <main class="docs-layout">
+            <section class="metric-grid">
+                <article class="metric-tile">
+                    <span>Usuarios</span>
+                    <strong id="metric-users">--</strong>
+                </article>
+                <article class="metric-tile">
+                    <span>Ejercicios</span>
+                    <strong id="metric-exercises">--</strong>
+                </article>
+                <article class="metric-tile">
+                    <span>Sesiones</span>
+                    <strong id="metric-sessions">--</strong>
+                </article>
+                <article class="metric-tile">
+                    <span>Precision promedio</span>
+                    <strong id="metric-precision">--</strong>
+                </article>
+            </section>
+
+            <section class="section-card">
+                <div class="console-head">
+                    <h2>Indicadores destacados</h2>
+                    <button class="button button-primary" id="refresh-dashboard" type="button">Actualizar</button>
+                </div>
+                <div class="kpi-line">
+                    <div class="kpi-chip">
+                        <span>Tasa de exito</span>
+                        <strong id="metric-success">--</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <h2>Sesiones recientes</h2>
+                <div id="recent-sessions" class="docs-endpoints">
+                    <p>Cargando informacion...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='scripts/dashboard.js') }}"></script>
+</body>
+</html>

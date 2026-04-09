@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ app_name }} | Backend Ejecutivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/site.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">Solución empresarial de rehabilitación física inteligente</span>
+                <h1>Backend profesional para monitoreo clínico, autenticación segura y análisis de sesiones.</h1>
+                <p>
+                    Plataforma API en Python con arquitectura hexagonal, persistencia en MySQL y base preparada
+                    para integrar visión artificial con MediaPipe, OpenCV y TensorFlow.
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-secondary" href="/dashboard">Ver dashboard</a>
+                    <a class="button button-primary" href="/docs">Ver documentación</a>
+                    <a class="button button-secondary" href="/swagger">Swagger API</a>
+                </div>
+            </div>
+            <aside class="hero-panel">
+                <div class="metric-card">
+                    <span>Estado del servicio</span>
+                    <strong>Operativo</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Entorno</span>
+                    <strong>{{ environment|capitalize }}</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Arquitectura</span>
+                    <strong>Hexagonal</strong>
+                </div>
+            </aside>
+        </header>
+
+        <main>
+            <section class="section-grid">
+                <article class="section-card">
+                    <h2>Valor de negocio</h2>
+                    <ul class="clean-list">
+                        <li>Seguimiento estructurado de pacientes, ejercicios y sesiones.</li>
+                        <li>Base sólida para auditoría clínica y trazabilidad de resultados.</li>
+                        <li>API lista para integrarse con frontend web y módulos de IA.</li>
+                    </ul>
+                </article>
+                <article class="section-card">
+                    <h2>Capacidades técnicas</h2>
+                    <ul class="clean-list">
+                        <li>API REST con autenticación JWT.</li>
+                        <li>Persistencia relacional con MySQL.</li>
+                        <li>Casos de uso desacoplados del dominio y la infraestructura.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="section-card spotlight">
+                <div class="spotlight-copy">
+                    <span class="eyebrow">Vista rápida de endpoints</span>
+                    <h2>Endpoints listos para demostración</h2>
+                </div>
+                <div class="endpoint-grid">
+                    {% for endpoint in endpoints[:6] %}
+                    <article class="endpoint-card">
+                        <span class="badge badge-{{ endpoint.method|lower }}">{{ endpoint.method }}</span>
+                        <h3>{{ endpoint.title }}</h3>
+                        <p>{{ endpoint.description }}</p>
+                        <code>{{ endpoint.path }}</code>
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
