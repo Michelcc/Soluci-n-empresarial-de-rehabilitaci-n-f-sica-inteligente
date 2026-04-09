@@ -13,7 +13,11 @@ class EjecutarEjercicioUseCase:
         if not ejercicio:
             raise ValueError("El ejercicio no existe.")
 
-        angulo = self.ai_service.detect_angle(frame_data)
+        angulo = self.ai_service.detect_angle(
+            frame_data,
+            angle_min=ejercicio.angulo_minimo,
+            angle_max=ejercicio.angulo_maximo,
+        )
         resultado = validar_postura(
             angulo=angulo,
             angulo_minimo=ejercicio.angulo_minimo,

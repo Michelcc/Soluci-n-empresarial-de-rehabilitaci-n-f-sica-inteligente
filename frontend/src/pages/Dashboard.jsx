@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 import { getDashboardOverview, getExercises, getSessions, getUsers } from "../services/api";
 
-export default function Dashboard() {
+export default function Dashboard({ user }) {
   const [overview, setOverview] = useState(null);
   const [users, setUsers] = useState([]);
   const [sessions, setSessions] = useState([]);
@@ -31,6 +31,29 @@ export default function Dashboard() {
 
   return (
     <div className="stack">
+      <section className="welcome-panel">
+        <div>
+          <span className="eyebrow">Sesion activa</span>
+          <h2>Bienvenido, {user?.nombre || "usuario"}.</h2>
+          <p>
+            Tu panel ya esta conectado con backend, MySQL y el servicio de inteligencia
+            artificial para analisis postural.
+          </p>
+        </div>
+        <div className="status-grid">
+          <div className="mini-status">
+            <span>Rol</span>
+            <strong>{user?.rol || "paciente"}</strong>
+          </div>
+          <div className="mini-status">
+            <span>AI Service</span>
+            <strong>
+              {overview?.ai_service?.available ? "Conectado" : "Sin conexion"}
+            </strong>
+          </div>
+        </div>
+      </section>
+
       <section className="metrics-grid">
         <article className="metric-card-ui">
           <span>Usuarios</span>
@@ -45,7 +68,7 @@ export default function Dashboard() {
           <strong>{overview?.total_sesiones ?? 0}</strong>
         </article>
         <article className="metric-card-ui">
-          <span>Precisión promedio</span>
+          <span>Precision promedio</span>
           <strong>{overview?.precision_promedio ?? 0}%</strong>
         </article>
       </section>
@@ -57,13 +80,13 @@ export default function Dashboard() {
             <span className="tag">{users.length}</span>
           </div>
           <div className="list-block">
-            {users.map((user) => (
-              <div className="list-item" key={user.id}>
+            {users.map((listedUser) => (
+              <div className="list-item" key={listedUser.id}>
                 <div>
-                  <strong>{user.nombre}</strong>
-                  <p>{user.email}</p>
+                  <strong>{listedUser.nombre}</strong>
+                  <p>{listedUser.email}</p>
                 </div>
-                <span className="tag">{user.rol}</span>
+                <span className="tag">{listedUser.rol}</span>
               </div>
             ))}
           </div>
@@ -90,7 +113,7 @@ export default function Dashboard() {
 
       <section className="card">
         <div className="card-head">
-          <h3>Catálogo de ejercicios</h3>
+          <h3>Catalogo de ejercicios</h3>
           <Link className="primary-button small-button" to="/exercise">
             Ir a ejercicio
           </Link>

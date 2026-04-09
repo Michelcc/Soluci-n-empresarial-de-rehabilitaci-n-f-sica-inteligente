@@ -64,7 +64,7 @@ export default function App() {
             path="/dashboard"
             element={
               <ProtectedRoute user={user}>
-                <Dashboard />
+                <Dashboard user={user} />
               </ProtectedRoute>
             }
           />
@@ -72,7 +72,7 @@ export default function App() {
             path="/exercise"
             element={
               <ProtectedRoute user={user}>
-                <Exercise />
+                <Exercise user={user} />
               </ProtectedRoute>
             }
           />

@@ -15,6 +15,12 @@ Esta solución está orientada a escenarios empresariales y clínicos donde se r
 
 ```text
 rehabilitacion_system/
+|-- ai_service/
+|   |-- api/
+|   |-- models/
+|   |-- posture_detection/
+|   |-- video_processing/
+|   `-- main.py
 |-- backend/
 |   |-- app/
 |   |-- tests/
@@ -41,6 +47,7 @@ Cuando el backend está en ejecución, tienes dos vistas listas para presentar:
 - `/docs` muestra una vista ejecutiva de endpoints con una prueba en vivo del health check.
 - `/dashboard` muestra metricas operativas y sesiones recientes.
 - `/swagger` muestra documentacion tipo OpenAPI para perfil tecnico.
+- `ai_service/main.py` expone un servicio de IA independiente en el puerto `5050`.
 
 ## Pasos para ejecutar
 
@@ -122,6 +129,7 @@ Para una demo frente a empresa o jurado, abre estas rutas:
 - `http://127.0.0.1:5000/dashboard`
 - `http://127.0.0.1:5000/swagger`
 - `http://127.0.0.1:5000/api/ejercicios`
+- `http://127.0.0.1:5050/`
 
 ## Siguiente paso recomendado
 

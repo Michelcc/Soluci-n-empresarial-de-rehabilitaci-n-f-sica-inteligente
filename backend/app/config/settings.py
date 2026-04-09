@@ -16,6 +16,7 @@ class Settings:
     mysql_user: str = os.getenv("MYSQL_USER", "root")
     mysql_password: str = os.getenv("MYSQL_PASSWORD", "")
     mysql_database: str = os.getenv("MYSQL_DATABASE", "rehabilitacion_db")
+    ai_service_url: str = os.getenv("AI_SERVICE_URL", "http://127.0.0.1:5050/api/ai")
 
 
 settings = Settings()
